@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f4f3f0;
+  background: #111310;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button, input { font: inherit; }
+
+.game-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 44px 20px 28px;
+  background: radial-gradient(ellipse at 50% 44%, #22271d 0%, #171a15 40%, #111310 76%);
+}
+
+.game-card {
+  width: min(100%, 440px);
+  padding: 40px 42px 30px;
+  text-align: center;
+  border: 1px solid #34392d;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #22251e 0%, #1b1e18 56%, #191c17 100%);
+  box-shadow: 0 28px 80px #0007, inset 0 1px #ffffff08;
+}
+
+.game-mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 19px;
+  border: 1px solid #657144;
+  border-radius: 15px;
+  background: #333b26;
+  color: #d2e78e;
+  font-family: Georgia, serif;
+  font-size: 31px;
+  font-weight: 700;
+  transform: rotate(-5deg);
+}
+
+.eyebrow, .tries-label, form label, .footer-note {
+  color: #a7ad95;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .18em;
+}
+
+.eyebrow { margin: 0 0 7px; color: #c0d781; }
+
+h1 {
+  margin: 0;
+  color: #f3f1e9;
+  font-size: clamp(32px, 8vw, 40px);
+  letter-spacing: -.055em;
+  line-height: 1.15;
+}
+
+.intro {
+  margin: 13px 0 26px;
+  color: #a9ad9f;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.tries-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  padding: 15px 17px;
+  border: 1px solid #34392e;
+  border-radius: 11px;
+  background: #171a15;
+  text-align: left;
+}
+
+.tries-label { display: block; font-size: 9px; letter-spacing: .15em; }
+.tries-count { display: block; margin-top: 4px; color: #d8e8a0; font-size: 22px; line-height: 1; }
+.tries-count span { color: #747c69; font-size: 13px; font-weight: 500; }
+.tries-dots { display: flex; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 99px; background: #3b4035; }
+.dot-active { background: #bdd47b; box-shadow: 0 0 9px #bdd47b66; }
+
+form { text-align: left; }
+form label { display: block; margin: 0 0 9px 2px; font-size: 9px; }
+.input-row { display: flex; gap: 9px; }
+
+input {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  height: 52px;
+  padding: 0 15px;
+  border: 1px solid #424739;
+  border-radius: 9px;
+  outline: none;
+  background: #151813;
+  color: #f3f1e9;
+  font-size: 18px;
+  transition: border-color .18s, box-shadow .18s;
+}
+
+input::placeholder { color: #5d6355; }
+input:focus { border-color: #aec96a; box-shadow: 0 0 0 3px #aec96a24; }
+input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { margin: 0; appearance: none; }
+input[type=number] { appearance: textfield; }
+
+.guess-button, .new-game-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #c7df83;
+  color: #1b2111;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .15s, background .15s, opacity .15s;
+}
+
+.guess-button:hover:not(:disabled), .new-game-button:hover { transform: translateY(-1px); background: #d7ee98; }
+.guess-button:disabled { cursor: not-allowed; opacity: .45; }
+.guess-button span { font-size: 19px; line-height: 1; }
+
+.feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: 17px;
+  padding: 10px;
+  border: 1px solid #383e30;
+  border-radius: 9px;
+  background: #24291f;
+  color: #d5d9ca;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.feedback-icon { color: #c5df81; font-size: 16px; }
+.feedback-win { border-color: #657d3f; background: #293522; color: #e1edc0; }
+.feedback-loss { border-color: #65513e; background: #30261d; color: #efd5b6; }
+.feedback-loss .feedback-icon { color: #e8b777; }
+
+.history { margin-top: 20px; text-align: left; }
+.guess-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.guess-chip { display: grid; place-items: center; min-width: 34px; height: 30px; padding: 0 8px; border: 1px solid #3a4033; border-radius: 7px; background: #171a15; color: #b7bba9; font-size: 12px; }
+.chip-correct { border-color: #91ad53; color: #deedb1; }
+
+.new-game-button { width: 100%; margin-top: 17px; }
+.new-game-button span { font-size: 18px; }
+.keyboard-hint { margin: 15px 0 0; color: #767c6d; font-size: 11px; }
+.footer-note { margin: 18px 0 0; color: #626858; font-size: 9px; letter-spacing: .22em; }
+
+@media (max-width: 480px) {
+  .game-shell { padding: 28px 14px 20px; }
+  .game-card { padding: 32px 23px 25px; }
+  .tries-panel { padding: 13px 12px; }
+  .tries-dots { gap: 4px; }
+  .dot { width: 7px; height: 7px; }
+}
